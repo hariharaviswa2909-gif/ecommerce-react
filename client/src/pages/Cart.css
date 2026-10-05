@@ -1,0 +1,231 @@
+/* =========================
+   Cart Page
+========================= */
+
+.cart-page {
+    padding: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cart-page > h1 {
+    margin-bottom: 30px;
+}
+
+
+/* =========================
+   Cart Item
+========================= */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    background-color: white;
+
+    padding: 20px;
+    margin-bottom: 20px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cart-item img {
+    display: block;
+
+    width: 100px;
+    height: 100px;
+
+    max-width: 100px;
+    max-height: 100px;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    flex-shrink: 0;
+}
+
+.cart-item h2 {
+    margin-top: 0;
+}
+
+.cart-item p {
+    margin: 8px 0;
+}
+
+
+/* =========================
+   Quantity Controls
+========================= */
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.quantity-control button {
+    width: 35px;
+    height: 35px;
+
+    padding: 0;
+
+    font-size: 20px;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+
+    background-color: #f5f5f5;
+}
+
+.quantity-control button:hover {
+    background-color: #e5e5e5;
+}
+
+.quantity-control span {
+    min-width: 30px;
+
+    text-align: center;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   Remove Button
+========================= */
+
+.cart-item > div > button {
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: #eee;
+}
+
+.cart-item > div > button:hover {
+    background-color: #ddd;
+}
+
+
+/* =========================
+   Cart Summary
+========================= */
+
+.cart-summary {
+    margin-top: 30px;
+    margin-left: auto;
+
+    padding: 25px;
+
+    background-color: white;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    max-width: 500px;
+}
+
+.cart-summary h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 12px 0;
+
+    font-size: 16px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 20px 0;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.cart-summary hr {
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+
+/* =========================
+   Checkout Button
+========================= */
+
+.checkout-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    margin-bottom: 10px;
+}
+
+.checkout-button:hover {
+    background-color: #444;
+}
+
+
+/* =========================
+   Clear Cart
+========================= */
+
+.clear-cart-button {
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #eee;
+
+    cursor: pointer;
+}
+
+.clear-cart-button:hover {
+    background-color: #ddd;
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 600px) {
+
+    .cart-page {
+        padding: 15px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-summary {
+        max-width: 100%;
+    }
+}

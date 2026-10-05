@@ -1,0 +1,165 @@
+.checkout-page {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f5f5f5;
+}
+
+.checkout-page > h1 {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 30px;
+}
+
+.customer-section,
+.checkout-summary {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.customer-section h2,
+.checkout-summary h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.checkout-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.checkout-field label {
+    font-weight: bold;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+    width: 100%;
+    padding: 11px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 15px;
+
+    box-sizing: border-box;
+}
+
+.checkout-field textarea {
+    resize: vertical;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    outline: none;
+    border-color: #333;
+}
+
+.checkout-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.checkout-item {
+    display: flex;
+    gap: 15px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #eee;
+}
+
+.checkout-item img {
+    width: 70px;
+    height: 70px;
+
+    object-fit: contain;
+
+    border-radius: 6px;
+}
+
+.checkout-item h3 {
+    margin: 0 0 8px;
+}
+
+.checkout-item p {
+    margin: 5px 0;
+}
+
+.checkout-total {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 12px 0;
+}
+
+.checkout-grand-total {
+    display: flex;
+    justify-content: space-between;
+
+    margin: 20px 0;
+
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.place-order-button {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.place-order-button:hover {
+    background-color: #444;
+}
+
+.checkout-page > button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+    .checkout-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .checkout-page {
+        padding: 15px;
+    }
+
+    .checkout-row {
+        grid-template-columns: 1fr;
+    }
+}
