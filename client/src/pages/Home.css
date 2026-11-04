@@ -227,3 +227,21 @@
         margin-left: 20px;
     }
 }
+
+.orders-button {
+    padding: 12px 20px;
+    margin-right: 10px;
+
+    border: none;
+    border-radius: 6px;
+
+    background-color: #222;
+    color: white;
+
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.orders-button:hover {
+    background-color: #444;
+}

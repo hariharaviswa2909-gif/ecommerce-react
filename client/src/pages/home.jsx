@@ -76,7 +76,12 @@ function Home() {
                 <p>
                     Items in cart: {cartItems.length}
                 </p>
-
+                <button
+                   className="orders-button"
+                   onClick={()=> navigate("/my-orders")}
+                   >
+                    📦 My Orders
+                   </button>
                 <button
                     className="cart-button"
                     onClick={() => navigate("/cart")}

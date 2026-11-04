@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const user = require("../models/user.js");
+const User = require("../models/user.js");
 
 const protect = async (req,res,next) => {
     try {
@@ -13,7 +13,11 @@ const protect = async (req,res,next) => {
             token = req.headers.authorization.split(" ")[1];
             const decoded = jwt.verify(token,process.env.JWT_SECRET);
             req.user = await user.findById(decoded.id).select("-password");
-
+            if (!req.user) {
+                return res.status(401).json({
+                    message: "user not found",
+                });
+            }
             next();
         } else{
             res.status(401).json({
@@ -27,6 +31,17 @@ const protect = async (req,res,next) => {
     }
 };
 
+const admin = (req,res,next) => {
+    if(req.user && req.user.role === "admin") {
+        next();
+    } else {
+        return res.staus(403).json({
+            message: "Admin access required"
+        });
+    }
+};
+
 module.exports = {
-    protect
+    protect,
+    admin,
 };

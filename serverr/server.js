@@ -4,7 +4,10 @@ const cors = require("cors");
 
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 const connectDB = require("./config/db");
+const adminRoutes = require("./routes/adminRoutes");
+
 
 dotenv.config();
 
@@ -22,6 +25,10 @@ app.use("/api/users", userRoutes);
 
 //Product
 app.use("/api/products", productRoutes);
+
+app.use("/api/orders", orderRoutes);
+
+app.use("/api/admin", adminRoutes);
 
 // Test Route
 app.get("/", (req, res) => {
