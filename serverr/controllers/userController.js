@@ -78,9 +78,9 @@ const loginUser = async(req,res) => {
             },
             process.env.JWT_SECRET,
             {
-                expiresIn:"7d",
+                expiresIn:"30d",
             }
-        );
+        );  
 
         res.status(200).json({
             message:"Login Succesful",
@@ -93,10 +93,12 @@ const loginUser = async(req,res) => {
             },
         });
     } catch (error) {
-        console.error(error);
+         console.error("JWT ERROR:", error.name);
+         console.error("ERROR MESSAGE:", error.message);
 
-        res.status(500).json({
-            message:"server error",
+         return res.status(401).json({
+        message: "Invalid Token",
+        error: error.message,
         });
     }
 };
