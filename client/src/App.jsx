@@ -10,6 +10,9 @@ import Cart from "./pages/cart";
 import Checkout from "./pages/checkout";
 import MyOrders from "./pages/MyOrders";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminRoute from "./admin/AdminRoute";
+import AdminDashboard from "./admin/AdminDashboard";
+import AdminProducts from "./admin/adminProducts";
 
 function App() {
     return (
@@ -56,6 +59,25 @@ function App() {
                     </ProtectedRoute>
                 }
                 />
+
+                <Route
+                    path="/admin"
+                    element={
+                        <AdminRoute>
+                            <AdminDashboard />
+                        </AdminRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/products"
+                    element={
+                        <AdminRoute>
+                            <AdminProducts />
+                        </AdminRoute>
+                    }
+                />  
+
 
             </Routes>
         </BrowserRouter>

@@ -7,6 +7,10 @@ const {
 
 const router = express.Router();
 
+const {
+    getDashboardStats,
+} = require("../controllers/adminController");
+
 router.get(
     "/test",
     protect,
@@ -18,5 +22,7 @@ router.get(
         });
     }
 );
+
+router.get("/stats", protect, admin, getDashboardStats);
 
 module.exports = router;
