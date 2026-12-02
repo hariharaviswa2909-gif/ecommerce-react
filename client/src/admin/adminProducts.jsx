@@ -1,16 +1,19 @@
-import React, { useEffect } from "react";
+import React, { useEffect,useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../redux/authSlice";
 import { getProducts } from "../redux/productSlice";
 import "./AdminProducts.css";   
 import "./AdminDashboard.css"; // Reuse the same CSS for layout and sidebar
+import "./AdminProductForm.css";
+import AdminProductForm from "./adminProductForm"; // Additional CSS for product form modal
 
 const AdminProducts = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const { user } = useSelector((state) => state.auth);
+    const [showProductForm,setShowProductForm] = useState(false);
 
     const {
         products,
@@ -126,7 +129,7 @@ const AdminProducts = () => {
 
                         <button
                             className="add-product-button"
-                            onClick={() => alert("Add Product feature coming next!")}
+                            onClick={() => setShowProductForm(true)}
                         >
                             + Add Product
                         </button>
@@ -265,7 +268,15 @@ const AdminProducts = () => {
                     )}
 
                 </section>
-
+                {showProductForm && (
+                   <AdminProductForm
+                        onClose={() => setShowProductForm(false)}
+                        onProductAdded={() => {
+                            dispatch(getProducts());
+                            setShowProductForm(false);
+                        }}
+                    />
+                )}
             </main>
 
         </div>
