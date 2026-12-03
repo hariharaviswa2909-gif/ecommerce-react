@@ -1,6 +1,9 @@
 
 import React, { useState } from "react";
 import "./AdminProductForm.css";
+import { createProduct } from "../services/adminProductService";
+
+
 
 const AdminProductForm = ({ onClose, onProductAdded }) => {
 
@@ -80,10 +83,12 @@ const AdminProductForm = ({ onClose, onProductAdded }) => {
             productData.append("image", image);
 
             // Temporary placeholder
-            console.log("Product data prepared:", formData);
-            console.log("Image selected:", image);
+            const response = await createProduct(productData);
+            console.log("Product added:", response);
 
-            alert("Form validated successfully!");
+            alert("Product added successfully!");
+            onProductAdded();
+            onClose();
 
         } catch (error) {
             console.error("Error adding product:", error);

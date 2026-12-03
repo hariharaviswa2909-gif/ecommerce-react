@@ -6,7 +6,9 @@ import { getProducts } from "../redux/productSlice";
 import "./AdminProducts.css";   
 import "./AdminDashboard.css"; // Reuse the same CSS for layout and sidebar
 import "./AdminProductForm.css";
-import AdminProductForm from "./adminProductForm"; // Additional CSS for product form modal
+import AdminProductForm from "./adminProductForm";
+import EditProductForm from "./editProductForm"; 
+import { deleteProduct } from "../services/adminProductService";// Additional CSS for product form modal
 
 const AdminProducts = () => {
     const dispatch = useDispatch();
@@ -14,6 +16,7 @@ const AdminProducts = () => {
 
     const { user } = useSelector((state) => state.auth);
     const [showProductForm,setShowProductForm] = useState(false);
+    const[selectedProduct,setSelectedProduct] = useState(null);
 
     const {
         products,
@@ -31,6 +34,18 @@ const AdminProducts = () => {
         dispatch(logout());
         navigate("/login");
     };
+
+    console.log(
+    "Product image details:",
+    JSON.stringify(
+        products.map((product) => ({
+            name: product.name,
+            image: product.image,
+        })),
+        null,
+        2
+    )
+);   
 
     return (
         <div className="admin-layout">
@@ -184,16 +199,23 @@ const AdminProducts = () => {
                                         <tr key={product._id}>
 
                                             {/* Product Image */}
-                                            <td>
-                                                <img
-                                                    src={
-                                                        product.image ||
-                                                        "https://placehold.co/80x80?text=Product"
-                                                    }
-                                                    alt={product.name}
-                                                    className="admin-product-image"
-                                                />
-                                            </td>
+                                            {/* Product Image */}
+<td>
+    <img
+        src={
+            !product.image
+                ? "https://placehold.co/80x80"
+                : product.image.startsWith("http")
+                    ? product.image
+                    : `http://localhost:5000/${product.image.replace(/^\/+/, "")}`
+        }
+        alt={product.name}
+        className="admin-product-image"
+        onError={(e) => {
+            e.currentTarget.src = "https://placehold.co/80x80";
+        }}
+    />
+</td>
 
                                             {/* Name */}
                                             <td className="product-name-cell">
@@ -238,18 +260,39 @@ const AdminProducts = () => {
                                                 <div className="product-actions">
 
                                                     <button
-                                                        className="edit-product-button"
-                                                        onClick={() => alert("Edit Product feature coming next!")}
-                                                    >
-                                                        Edit
+                                                         className="edit-product-button"
+                                                         onClick={() => setSelectedProduct(product)}>
+
+                                                            Edit
                                                     </button>
 
                                                     <button
                                                         className="delete-product-button"
-                                                        onClick={() => alert("Delete Product feature coming next!")}
-                                                    >
-                                                        Delete
-                                                    </button>
+                                                        onClick={async () => {
+                                                        const confirmDelete = window.confirm(
+                                                        `Are you sure you want to delete ${product.name}?`);
+                                                        if (confirmDelete) {
+                                                            try {
+                                                                await deleteProduct(product._id);
+                                                                alert("Product deleted successfully!");
+                                                                dispatch(getProducts());
+                                                            } catch (error) {
+    console.error("Delete Product Error:", error);
+
+    console.log("Response Status:", error.response?.status);
+    console.log("Response Data:", error.response?.data);
+
+    alert(
+        error.response?.data?.message ||
+        error.message ||
+        "Failed to delete product"
+    );
+}
+        }
+    }}
+>
+    Delete
+</button>
 
                                                 </div>
 
@@ -277,6 +320,16 @@ const AdminProducts = () => {
                         }}
                     />
                 )}
+                {selectedProduct && (
+    <EditProductForm
+        product={selectedProduct}
+        onClose={() => setSelectedProduct(null)}
+        onProductUpdated={() => {
+            dispatch(getProducts());
+            setSelectedProduct(null);
+        }}
+    />
+)}
             </main>
 
         </div>

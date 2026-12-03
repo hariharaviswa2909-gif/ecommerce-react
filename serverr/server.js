@@ -7,6 +7,7 @@ const productRoutes = require("./routes/productRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 const connectDB = require("./config/db");
 const adminRoutes = require("./routes/adminRoutes");
+const path = require("path");
 
 
 dotenv.config();
@@ -14,6 +15,7 @@ dotenv.config();
 connectDB();
 
 const app = express();
+app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 // Middleware
 app.use(cors());
