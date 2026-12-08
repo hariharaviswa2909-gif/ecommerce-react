@@ -13,6 +13,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./admin/AdminRoute";
 import AdminDashboard from "./admin/AdminDashboard";
 import AdminProducts from "./admin/adminProducts";
+import AdminOrders from "./admin/adminOrders";
+import AdminUsers from "./admin/adminUsers";
 
 function App() {
     return (
@@ -76,12 +78,28 @@ function App() {
                             <AdminProducts />
                         </AdminRoute>
                     }
-                />  
+                />
 
-
+                <Route
+                    path="/admin/orders"
+                    element={
+                        <AdminRoute>
+                            <AdminOrders />
+                        </AdminRoute>
+                    }
+                />
+                <Route
+                    path="/admin/users"
+                    element={
+                        <AdminRoute>
+                            <AdminUsers />
+                        </AdminRoute>
+                    }
+                />
             </Routes>
         </BrowserRouter>
     );
-}
+}  
+
 
 export default App;

@@ -4,7 +4,8 @@ const jwt= require("jsonwebtoken");
 
 const registerUser = async(req,res) => {
     try {
-        const {name, email,password} = req.body;
+        const {name, email, password} = req.body;
+        console.log("Registration Body:", req.body);
 
         //validation
         if(!name || !email || !password){
@@ -93,15 +94,16 @@ const loginUser = async(req,res) => {
             },
         });
     } catch (error) {
-         console.error("JWT ERROR:", error.name);
-         console.error("ERROR MESSAGE:", error.message);
+    console.error("========== LOGIN ERROR ==========");
+    console.error("Error Name:", error.name);
+    console.error("Error Message:", error.message);
+    console.error(error);
 
-         return res.status(401).json({
-        message: "Invalid Token",
-        error: error.message,
-        });
-    }
-};
+    return res.status(500).json({
+        message: "Login failed due to server error",
+    });
+}
+}
 
 const getUserProfile = async (req,res) => {
     try {
@@ -127,8 +129,64 @@ const getUserProfile = async (req,res) => {
     }
 };  
 
+const getAllUsers = async (req, res) => {
+    try {
+        const users = await User.find().select("-password").sort({ createdAt: -1 });
+
+        res.status(200).json({
+            message: "Users fetched successfully",
+            users,
+        });
+    } catch (error) {
+        console.error("Get All Users Error:", error);  
+
+        return res.status(500).json({
+            message: "Failed to fetch users",
+            error: error.message,
+        });
+    }
+};
+
+const deleteUser = async (req, res) => {
+    try {
+        const userId = req.params.id;
+
+        // Find the user
+        const user = await User.findById(userId);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        // Prevent admin from deleting their own account
+        if (req.user._id.toString() === userId) {
+            return res.status(400).json({
+                message: "You cannot delete your own account",
+            });
+        }
+
+        // Delete user
+        await User.findByIdAndDelete(userId);
+
+        return res.status(200).json({
+            message: "User deleted successfully",
+        });
+
+    } catch (error) {
+        console.error("Delete User Error:", error);
+
+        return res.status(500).json({
+            message: "Failed to delete user",
+        });
+    }
+};
+
 module.exports = {
     registerUser,
     loginUser,
     getUserProfile,
+    getAllUsers,
+    deleteUser,
 };
