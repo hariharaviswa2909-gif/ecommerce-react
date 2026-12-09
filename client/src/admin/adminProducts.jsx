@@ -54,7 +54,7 @@ const AdminProducts = () => {
             <aside className="admin-sidebar">
 
                 <div className="admin-logo">
-                    <h2>Hari's DumKart</h2>
+                    <h2>Esscart</h2>
                     <span>Admin Panel</span>
                 </div>
 

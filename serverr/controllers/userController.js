@@ -183,10 +183,99 @@ const deleteUser = async (req, res) => {
     }
 };
 
+const updateAdminProfile = async (req,res) => {
+    try {
+        const { name, email } = req.body;
+
+        if(!name || !email) {
+            return res.status(400).json({
+                message: "Name and email are required",
+            });
+        }
+
+        const existingUser = await User.findOne({ email });
+
+        if(existingUser && existingUser._id.toString() !== req.user._id.toString()) {
+            return res.status(400).json({
+                message: "Email is already in use by another user",
+            });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        if(!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        // Update user profile
+        user.name = name;
+        user.email = email;
+
+        await user.save();
+
+        return res.status(200).json({
+            message: "Profile updated successfully",
+            user,
+        });
+    } catch (error) {
+        console.error("Update Admin Profile Error:", error);
+
+        return res.status(500).json({
+            message: "Failed to update profile",
+        });
+    }
+}
+
+const changeAdminPassword = async (req, res) => {
+    try {
+        const { currentPassword, newPassword } = req.body;
+
+        if (!currentPassword || !newPassword) {
+            return res.status(400).json({
+                message: "Current and new passwords are required",
+            });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found",
+            });
+        }
+
+        const isMatch = await bcrypt.compare(currentPassword, user.password);
+
+        if (!isMatch) {
+            return res.status(400).json({
+                message: "Current password is incorrect",
+            });
+        }
+
+        user.password = newPassword;
+
+        await user.save();
+
+        return res.status(200).json({
+            message: "Password updated successfully",
+        });
+    } catch (error) {
+        console.error("Change Admin Password Error:", error);
+
+        return res.status(500).json({
+            message: "Failed to update password",
+        });
+    }
+};
+
 module.exports = {
     registerUser,
     loginUser,
     getUserProfile,
     getAllUsers,
     deleteUser,
+    updateAdminProfile,
+    changeAdminPassword,
 };

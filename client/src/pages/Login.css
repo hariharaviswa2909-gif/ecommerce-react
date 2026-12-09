@@ -1,74 +1,337 @@
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
 .login-page {
     min-height: 100vh;
+    padding: 30px;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #f5f5f5;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
 }
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(15, 23, 42, 0.10);
+}
+
+/* =========================
+   BRANDING SECTION
+========================= */
+
+.auth-banner {
+    position: relative;
+    padding: 45px;
+    background: linear-gradient(145deg, #172033, #293b57);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.auth-logo {
+    color: white;
+    font-size: 30px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-logo span {
+    color: #fb923c;
+}
+
+.auth-banner-content {
+    position: relative;
+}
+
+.auth-tagline {
+    color: #fdba74;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.auth-banner-content h1 {
+    margin: 20px 0;
+    font-size: 43px;
+    line-height: 1.2;
+}
+
+.auth-banner-content h1 span {
+    color: #fb923c;
+}
+
+.auth-banner-content p {
+    max-width: 350px;
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.auth-banner-icon {
+    margin-top: 35px;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+}
+
+.auth-banner-footer {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* =========================
+   LOGIN CONTAINER
+========================= */
 
 .login-container {
-    width: 400px;
-    padding: 35px;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.login-container h1 {
-    text-align: center;
-    margin-bottom: 30px;
+.login-heading {
+    margin-bottom: 35px;
 }
+
+.login-welcome {
+    color: #f97316;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.login-heading h2 {
+    color: #172033;
+    font-size: 30px;
+    margin: 13px 0 10px;
+}
+
+.login-heading p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================
+   LOGIN FORM
+========================= */
 
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 23px;
 }
 
-.login-form label {
-    font-weight: bold;
-    margin-bottom: -10px;
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
 }
 
-.login-form input {
+.login-field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.login-field input {
     width: 100%;
-    padding: 12px;
-
-    border: 1px solid #ccc;
-    border-radius: 6px;
-
-    font-size: 16px;
-
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #dbe1e8;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #172033;
+    font-size: 14px;
     box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.login-form input:focus {
+.login-field input:focus {
     outline: none;
-    border-color: #333;
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
 }
 
-.login-form button {
-    width: 100%;
-    padding: 12px;
+/* =========================
+   PASSWORD TOGGLE
+========================= */
 
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
     border: none;
-    border-radius: 6px;
-
-    background-color: #222;
-    color: white;
-
-    font-size: 16px;
+    background: none;
+    color: #f97316;
+    font-weight: 700;
+    font-size: 13px;
     cursor: pointer;
-
-    margin-top: 10px;
 }
 
-.login-form button:hover {
-    background-color: #444;
-}
+/* =========================
+   ERROR MESSAGE
+========================= */
 
 .login-error {
-    color: #d32f2f;
+    margin: 0;
+    padding: 11px;
+    border-radius: 7px;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 13px;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-submit-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #f97316;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-submit-button:hover {
+    background: #ea580c;
+}
+
+.login-submit-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* =========================
+   REGISTER LINK
+========================= */
+
+.login-register-link {
+    margin-top: 28px;
     text-align: center;
-    margin-bottom: 10px;
+}
+
+.login-register-link p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.login-register-link a {
+    color: #f97316;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-register-link a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   BACK HOME
+========================= */
+
+.login-back-home {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.login-back-home a {
+    color: #64748b;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.login-back-home a:hover {
+    color: #f97316;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 750px) {
+    .login-page {
+        padding: 20px;
+    }
+
+    .auth-wrapper {
+        max-width: 480px;
+        grid-template-columns: 1fr;
+    }
+
+    .auth-banner {
+        min-height: 230px;
+        padding: 25px;
+    }
+
+    .auth-banner-content {
+        margin-top: 35px;
+    }
+
+    .auth-banner-content h1 {
+        font-size: 30px;
+    }
+
+    .auth-banner-content p {
+        font-size: 13px;
+    }
+
+    .auth-banner-icon {
+        display: none;
+    }
+
+    .auth-banner-footer {
+        margin-top: 25px;
+    }
+
+    .login-container {
+        padding: 40px 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    .login-page {
+        padding: 12px;
+    }
+
+    .login-container {
+        padding: 35px 20px;
+    }
+
+    .login-heading h2 {
+        font-size: 25px;
+    }
 }

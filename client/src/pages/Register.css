@@ -1,0 +1,238 @@
+
+/* =========================
+   REGISTER PAGE
+========================= */
+
+.register-container {
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(15, 23, 42, 0.10);
+    position: relative;
+}
+
+/* =========================
+   BRANDING PANEL
+========================= */
+
+.register-card::before {
+    content: "Esscart.";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: linear-gradient(145deg, #172033, #293b57);
+    color: white;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 45px;
+    padding-top: 45px;
+    box-sizing: border-box;
+    font-size: 30px;
+    font-weight: 800;
+    pointer-events: none;
+}
+
+/* =========================
+   REGISTER FORM
+========================= */
+
+.register-card > h1,
+.register-card > p,
+.register-card > form {
+    grid-column: 2;
+    position: relative;
+    z-index: 1;
+}
+
+.register-card > h1 {
+    align-self: end;
+    margin: 70px 45px 10px;
+    color: #172033;
+    font-size: 30px;
+}
+
+.register-card > p {
+    margin: 0 45px 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.register-card form {
+    margin: 0 45px 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.register-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.register-card .form-group label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.register-card .form-group input {
+    width: 100%;
+    height: 47px;
+    padding: 0 14px;
+    border: 1px solid #dbe1e8;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #172033;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.register-card .form-group input:focus {
+    outline: none;
+    border-color: #f97316;
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+/* =========================
+   VALIDATION ERRORS
+========================= */
+
+.error-message {
+    margin: 0;
+    color: #dc2626;
+    font-size: 12px;
+}
+
+/* =========================
+   REGISTER BUTTON
+========================= */
+
+.register-card form button {
+    width: 100%;
+    height: 49px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #f97316;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.register-card form button:hover {
+    background: #ea580c;
+}
+
+/* =========================
+   LOGIN LINK
+========================= */
+
+.register-card > p:last-child {
+    grid-column: 2;
+    align-self: start;
+    margin-top: -30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.register-card > p a {
+    color: #f97316;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-card > p a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 750px) {
+    .register-container {
+        padding: 20px;
+    }
+
+    .register-card {
+        max-width: 480px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding-top: 130px;
+    }
+
+    .register-card::before {
+        width: 100%;
+        height: 110px;
+        bottom: auto;
+        padding: 30px;
+        font-size: 26px;
+    }
+
+    .register-card > h1,
+    .register-card > p,
+    .register-card > form {
+        grid-column: 1;
+    }
+
+    .register-card > h1 {
+        margin: 30px 28px 10px;
+        font-size: 26px;
+    }
+
+    .register-card > p {
+        margin: 0 28px 20px;
+    }
+
+    .register-card form {
+        margin: 0 28px 45px;
+    }
+
+    .register-card > p:last-child {
+        margin-top: -30px;
+    }
+}
+
+@media (max-width: 400px) {
+    .register-container {
+        padding: 12px;
+    }
+
+    .register-card > h1 {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .register-card > p {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+
+    .register-card form {
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}

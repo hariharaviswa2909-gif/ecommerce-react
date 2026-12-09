@@ -4,6 +4,7 @@ import {
     Route
 } from "react-router-dom";
 
+import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Home from "./pages/home";
 import Cart from "./pages/cart";
@@ -15,11 +16,18 @@ import AdminDashboard from "./admin/AdminDashboard";
 import AdminProducts from "./admin/adminProducts";
 import AdminOrders from "./admin/adminOrders";
 import AdminUsers from "./admin/adminUsers";
+import AdminSettings from "./admin/adminSettings";
+
 
 function App() {
     return (
         <BrowserRouter>
             <Routes>
+
+                <Route
+                    path="/register"
+                    element={<Register />}
+                />
 
                 <Route
                     path="/login"
@@ -93,6 +101,15 @@ function App() {
                     element={
                         <AdminRoute>
                             <AdminUsers />
+                        </AdminRoute>
+                    }
+                />
+
+                <Route
+                    path="/admin/settings"
+                    element={
+                        <AdminRoute>
+                            <AdminSettings />
                         </AdminRoute>
                     }
                 />
