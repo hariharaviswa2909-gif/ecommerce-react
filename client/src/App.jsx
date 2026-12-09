@@ -8,7 +8,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import Home from "./pages/home";
 import Cart from "./pages/cart";
-import Checkout from "./pages/checkout";
+import Checkout from "./pages/checkout.jsx";
 import MyOrders from "./pages/MyOrders";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminRoute from "./admin/AdminRoute";
