@@ -31,8 +31,8 @@ function Home() {
     useEffect(() => {
         if (token) {
             dispatch(getProfile());
-            dispatch(getProducts());
         }
+        dispatch(getProducts());
     }, [token, dispatch]);
 
     const handleLogout = () => {
@@ -55,9 +55,11 @@ function Home() {
                         <a href="#home">Home</a>
                         <a href="#products">Shop</a>
 
-                        <button onClick={() => navigate("/my-orders")}>
-                            My Orders
-                        </button>
+                        {user && (
+                            <button onClick={() => navigate("/my-orders")}>
+                                My Orders
+                            </button>
+                        )}
                     </nav>
 
                     <div className="header-actions">
@@ -69,12 +71,30 @@ function Home() {
                             <span>{cartItems.length}</span>
                         </button>
 
-                        <button
-                            className="header-logout-button"
-                            onClick={handleLogout}
-                        >
-                            Logout
-                        </button>
+                        {user ? (
+                            <button
+                                className="header-logout-button"
+                                onClick={handleLogout}
+                            >
+                                Logout
+                            </button>
+                        ) : (
+                            <>
+                             <button
+                                className="header-login-button"
+                                onClick={() => navigate("/login")}
+                            >
+                                Login
+                            </button>
+
+                            <button
+                                className="header-signup-button"
+                                onClick={() => navigate("/register")}
+                            >
+                                Register
+                            </button>
+                            </>
+                        )}
                     </div>
 
                 </div>
@@ -86,7 +106,7 @@ function Home() {
 
                     <div className="hero-content">
                         <span className="hero-label">
-                            WELCOME TO ESSCART
+                            WELCOME TO Esscart
                         </span>
 
                         <h1>
@@ -247,11 +267,30 @@ function Home() {
 
                     <div className="footer-links">
                         <h3>Your Account</h3>
-                        <p>{user?.name || "Customer"}</p>
-                        <p>{user?.email || ""}</p>
-                        <button onClick={handleLogout}>
-                            Logout
-                        </button>
+                        {user ? (
+                            <>
+                                <p>Welcome, {user.name}</p>
+                                <p>Email: {user.email}</p>
+                                <button onClick={handleLogout}>
+                                    Logout
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <button
+                                    className="header-login-button"
+                                    onClick={() => navigate("/login")}
+                                >
+                                    Login
+                                </button>
+                                <button
+                                    className="header-signup-button"
+                                    onClick={() => navigate("/register")}
+                                >
+                                    Register
+                                </button>
+                            </>
+                        )}
                     </div>
 
                 </div>
