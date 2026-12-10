@@ -5,7 +5,8 @@ import { useNavigate, Link } from "react-router-dom";
 
 import { logout, getProfile } from "../redux/authSlice";
 import { getProducts } from "../redux/productSlice";
-import ProductCard from "../components/productCard";
+import ProductCard from "../components/ProductCard";
+
 
 import "./Home.css";
 
