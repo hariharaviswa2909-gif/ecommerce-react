@@ -60,6 +60,21 @@ totalAmount: {
 
 },
 
+razorpayOrderId: {
+    type: String,
+},
+
+razorpayPaymentId: {
+    type: String,
+},
+
+paymentStatus: {
+    type: String,
+    enum: ["Pending", "Paid", "Failed"],
+    default: "Pending",
+},
+
+
 status: {
     type:String,
     enum: [

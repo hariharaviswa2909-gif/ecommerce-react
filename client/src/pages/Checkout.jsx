@@ -1,8 +1,12 @@
+
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { clearCart } from "../redux/cartSlice";
-import { createOrder } from "../services/orderService";
+import {
+    createPaymentOrder,
+    verifyPayment,
+} from "../services/orderService";
 import "./Checkout.css";
 
 function Checkout() {
@@ -25,15 +29,18 @@ function Checkout() {
     );
 
     const handlePlaceOrder = async () => {
-        // Validate address
         if (!address.trim() || !city.trim() || !pincode.trim()) {
             setError("Please fill all address fields");
             return;
         }
 
-        // Check cart
         if (items.length === 0) {
             setError("Your cart is empty");
+            return;
+        }
+
+        if (!window.Razorpay) {
+            setError("Payment gateway could not be loaded. Please refresh the page.");
             return;
         }
 
@@ -41,42 +48,117 @@ function Checkout() {
             setLoading(true);
             setError("");
 
+            // Send product IDs and quantities to the backend.
+            // Backend calculates the actual amount using database prices.
             const orderData = {
                 items: items.map((item) => ({
                     product: item._id,
-                    name: item.name,
-                    price: item.price,
                     quantity: item.quantity,
                 })),
 
                 shippingAddress: {
-                    address: address,
-                    city: city,
-                    pincode: pincode,
+                    address,
+                    city,
+                    pincode,
                 },
-
-                totalAmount: subTotal,
             };
 
-            console.log("Sending order:", orderData);
+            // Create Razorpay payment order
+            const response = await createPaymentOrder(orderData);
 
-            const response = await createOrder(orderData);
+            console.log("Payment order created:", response);
 
-            console.log("Order created:", response);
+            const options = {
+                key: response.key,
+                amount: response.paymentOrder.amount,
+                currency: response.paymentOrder.currency,
+                name: "Esscart",
+                description: "Ecommerce Purchase",
+                order_id: response.paymentOrder.id,
 
-            dispatch(clearCart());
+                prefill: {
+                    name: user?.name || "",
+                    email: user?.email || "",
+                },
 
-            alert("Order placed successfully!");
+                theme: {
+                    color: "#3399cc",
+                },
 
-            navigate("/");
+                // Called after Razorpay checkout succeeds
+                handler: async function (paymentResponse) {
+                    try {
+                        setError("");
+
+                        // Verify payment with backend
+                        const verificationResponse = await verifyPayment({
+                            ...paymentResponse,
+                            orderId: response.orderId,
+                        });
+
+                        console.log(
+                            "Payment verified:",
+                            verificationResponse
+                        );
+
+                        // Clear cart only after successful verification
+                        dispatch(clearCart());
+
+                        alert("Payment successful! Your order has been placed.");
+
+                        navigate("/my-orders");
+                    } catch (verificationError) {
+                        console.error(
+                            "Payment verification error:",
+                            verificationError
+                        );
+
+                        setError(
+                            verificationError.response?.data?.message ||
+                            "Payment verification failed. Please contact support before retrying."
+                        );
+                    } finally {
+                        setLoading(false);
+                    }
+                },
+
+                modal: {
+                    ondismiss: function () {
+                        setLoading(false);
+
+                        setError(
+            "Payment was cancelled or the checkout was closed. Your cart is still available."
+        );
+                    },
+                },
+            };
+
+            const razorpay = new window.Razorpay(options);
+
+            razorpay.on("payment.failed", function (paymentError) {
+    console.error("Razorpay Payment Failed:", paymentError);
+
+    const failureMessage =
+        paymentError.error?.description ||
+        "Your payment could not be completed.";
+
+    setError(
+        `${failureMessage} Your cart is safe. Please try again.`
+    );
+
+    setLoading(false);
+});
+
+            razorpay.open();
+
         } catch (error) {
-            console.error("Order error:", error);
+            console.error("Checkout error:", error);
 
             setError(
                 error.response?.data?.message ||
-                "Failed to place order"
+                "Unable to initiate payment. Please try again."
             );
-        } finally {
+
             setLoading(false);
         }
     };
@@ -119,9 +201,7 @@ function Checkout() {
 
                         <textarea
                             value={address}
-                            onChange={(e) =>
-                                setAddress(e.target.value)
-                            }
+                            onChange={(e) => setAddress(e.target.value)}
                             placeholder="Enter your address"
                             rows="4"
                         />
@@ -135,9 +215,7 @@ function Checkout() {
                             <input
                                 type="text"
                                 value={city}
-                                onChange={(e) =>
-                                    setCity(e.target.value)
-                                }
+                                onChange={(e) => setCity(e.target.value)}
                                 placeholder="Enter city"
                             />
                         </div>
@@ -148,9 +226,7 @@ function Checkout() {
                             <input
                                 type="text"
                                 value={pincode}
-                                onChange={(e) =>
-                                    setPincode(e.target.value)
-                                }
+                                onChange={(e) => setPincode(e.target.value)}
                                 placeholder="Enter pincode"
                             />
                         </div>
@@ -164,7 +240,6 @@ function Checkout() {
                     )}
 
                 </div>
-
 
                 {/* Order Summary */}
 
@@ -220,9 +295,7 @@ function Checkout() {
                         onClick={handlePlaceOrder}
                         disabled={loading}
                     >
-                        {loading
-                            ? "Placing Order..."
-                            : "Place Order"}
+                        {loading ? "Processing Payment..." : "Pay Now"}
                     </button>
 
                 </div>
