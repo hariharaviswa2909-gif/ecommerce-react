@@ -30,7 +30,7 @@ const createProduct = async (req,res) => {
             });
         }
 
-        const image= `uploads/products/${req.file.filename}`;
+        const image = req.file.path;
 
         const product = await Product.create({
             name,
