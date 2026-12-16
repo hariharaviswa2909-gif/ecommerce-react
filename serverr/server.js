@@ -28,20 +28,32 @@ app.use(express.json());
 
 app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
-// Routes
 app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/admin", adminRoutes);
 
-// Test Route
+
 app.get("/", (req, res) => {
     res.send("Backend is running fine 🚀");
 });
 
+
+// Health check endpoint
+app.get("/health", (req, res) => {
+    const dbConnected = require("mongoose").connection.readyState === 1;
+
+    res.status(dbConnected ? 200 : 503).json({
+        status: dbConnected ? "healthy" : "unhealthy",
+        application: "Esscart API",
+        database: dbConnected ? "connected" : "disconnected",
+        timestamp: new Date().toISOString(),
+    });
+});
+
+
 const PORT = process.env.PORT || 5000;
 
-// Connect DB first, then start server
 const startServer = async () => {
     try {
         await connectDB();
