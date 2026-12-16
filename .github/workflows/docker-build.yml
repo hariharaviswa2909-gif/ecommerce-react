@@ -1,17 +1,18 @@
-name: Esscart Docker CI 
+
+name: Esscart Docker CI/CD
 
 on:
-    push:
-        branches:
-            - master
+  push:
+    branches:
+      - master
 
-    pull_request:
-        branches:
-            - master
+  pull_request:
+    branches:
+      - master
 
 jobs:
   docker-build:
-    name: Build Esscart Docker Images
+    name: Build and Push Docker Images
     runs-on: ubuntu-latest
 
     steps:
@@ -21,16 +22,23 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build Backend Image
+      - name: Login to Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push Backend
         uses: docker/build-push-action@v6
         with:
           context: ./serverr
-          push: false
-          tags: esscart-backend:latest
+          push: ${{ github.event_name == 'push' }}
+          tags: hari2909/esscart-backend:latest
 
-      - name: Build Frontend Image
+      - name: Build and Push Frontend
         uses: docker/build-push-action@v6
         with:
           context: ./client
-          push: false
-          tags: esscart-frontend:latest
+          push: ${{ github.event_name == 'push' }}
+          tags: hari2909/esscart-frontend:latest
