@@ -131,6 +131,20 @@
 .header-login-button:hover {
     background: #334155;
 }
+.header-logout-button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #172033;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.header-logout-button:hover {
+    background: #334155;
+}
 
 .header-signup-button {
     padding: 11px 18px;
